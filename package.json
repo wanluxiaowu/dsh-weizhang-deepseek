@@ -1,0 +1,18 @@
+{
+  "name": "dsh-weizhang-codex",
+  "version": "1.0.1",
+  "private": true,
+  "scripts": {
+    "build": "node WeiZhang-Codex/build.mjs && node scripts/demo.cjs",
+    "test": "node --test WeiZhang-Codex/tests.mjs",
+    "test:ui": "node tests/client.cjs && node tests/preview.cjs",
+    "test:harness": "node tests/host.mjs && node tests/dock.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright-core": "1.56.1",
+    "prettier": "3.6.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

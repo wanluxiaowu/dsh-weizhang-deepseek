@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:"
+  /><title>微账 · Codex — 离线交互预览</title
+  ><style>
+    :root {
+      color-scheme: light;
+      --fg: light-dark(#18312d, #e6f2ed);
+      --muted: light-dark(#5e7470, #a2b8b0);
+      --base: light-dark(#f4f7f4, #101b1a);
+      --line: light-dark(#dae4e0, #31463f);
+      --card: light-dark(#fff, #1c2726);
+      --green: light-dark(#087c68, #59d5b9);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, 'Microsoft YaHei UI', sans-serif;
+      color: var(--fg);
+      background:
+        radial-gradient(ellipse at 77% 45%, light-dark(#e2f1e9, #19382e), transparent 50%), var(--base);
+      font-variant-numeric: tabular-nums;
+    }
+    main {
+      max-width: 1110px;
+      margin: auto;
+      padding: 0 48px;
+    }
+    header {
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header span {
+      font-size: 18px;
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      font-weight: 650;
+    }
+    header svg {
+      color: var(--green);
+    }
+    header em {
+      opacity: 0.32;
+      font-weight: 400;
+      margin: 0 2px;
+    }
+    button {
+      cursor: pointer;
+      color: inherit;
+      background: none;
+      border: none;
+      font: inherit;
+    }
+    button:disabled {
+      opacity: 0.6;
+    }
+    header button,
+    .cases button,
+    .actions button {
+      border-radius: 10px;
+      font-size: 14px;
+      padding: 11px 16px;
+    }
+    header button {
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 432px;
+      align-items: center;
+      gap: 40px;
+      min-height: calc(100dvh - 142px);
+    }
+    .copy {
+      padding: 30px 0 32px;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    .eyebrow i {
+      background: var(--green);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+    h1 {
+      font-size: clamp(40px, 4.6vw, 60px);
+      line-height: 1.25;
+      letter-spacing: -2px;
+      margin: 22px 0;
+    }
+    .copy p {
+      line-height: 1.9;
+      font-size: 16px;
+      color: var(--muted);
+      margin: 0 0 35px;
+    }
+    .cases,
+    .actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .cases {
+      background: color-mix(in srgb, var(--fg) 5%, transparent);
+      border-radius: 12px;
+      padding: 4px;
+      width: max-content;
+    }
+    .cases button {
+      color: var(--muted);
+      padding: 10px 15px;
+    }
+    .cases button[aria-pressed='true'] {
+      background: var(--card);
+      color: var(--fg);
+      box-shadow: 0 1px 5px #0001;
+    }
+    .actions {
+      margin: 17px 0 25px;
+    }
+    .actions button:first-child {
+      background: #087c68;
+      color: white;
+      font-weight: 550;
+      padding: 13px 21px;
+    }
+    .actions button:hover,
+    .cases button:hover,
+    header button:hover {
+      filter: brightness(0.92);
+    }
+    .caption {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .stage {
+      position: relative;
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-end;
+      height: clamp(530px, calc(100dvh - 144px), 614px);
+    }
+    .sample {
+      container: wz-preview / inline-size;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 7px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 24px #102f2b0b;
+      border-radius: 14px;
+      width: min(100%, 383px);
+      margin-left: -8px;
+    }
+    .hint {
+      position: absolute;
+      bottom: 68px;
+      left: 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    @media (max-height: 695px) and (min-width: 871px) {
+      header {
+        height: 56px;
+      }
+      .layout {
+        min-height: 0;
+      }
+      .stage {
+        height: calc(100dvh - 74px);
+        min-height: 426px;
+      }
+      .copy {
+        padding: 0;
+      }
+      h1 {
+        font-size: 38px;
+        margin: 14px 0;
+      }
+      .copy p {
+        margin: 0 0 15px;
+      }
+      .actions {
+        margin: 10px 0;
+      }
+    }
+    @media (max-width: 870px) {
+      main {
+        max-width: 500px;
+        padding: 0 20px;
+      }
+      header {
+        height: 56px;
+      }
+      .layout {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 12px;
+        min-height: 0;
+        align-items: stretch;
+      }
+      .stage {
+        height: min(620px, calc(100dvh - 70px));
+        min-height: 300px;
+        justify-content: center;
+      }
+      .sample {
+        margin: 0;
+      }
+      .copy {
+        padding: 12px 0 26px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .copy h1,
+      .copy p,
+      .eyebrow {
+        display: none;
+      }
+      .cases button {
+        font-size: 13px;
+        padding: 8px 12px;
+      }
+      .actions {
+        margin: 12px 0;
+      }
+      .caption {
+        text-align: center;
+      }
+      .hint {
+        left: 25%;
+      }
+    }
+    @container wz-preview (max-width:345px) {
+      .sample .wz-label {
+        display: none;
+      }
+    }
+    @container wz-preview (max-width:285px) {
+      .sample .wz-turn {
+        display: none;
+      }
+    }
+    @container wz-preview (max-width:197px) {
+      .sample .wz-total {
+        display: none;
+      }
+    }
+  </style>
+  <div id="app"></div>
+  <script>
+    PLACEHOLDER;
+  </script>
+</html>

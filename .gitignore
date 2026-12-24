@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env*
+*.log
+*.zip
+*.sqlite*
+*.db
+.dsh/
+.npmrc
+.DS_Store
+Thumbs.db

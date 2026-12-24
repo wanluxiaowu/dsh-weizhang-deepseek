@@ -1,0 +1,441 @@
+.wz-wrap,
+.wz-card {
+  --fg: var(--dsw-alias-label-primary, light-dark(#18312d, #eef7f4));
+  --muted: var(--dsw-alias-label-secondary, light-dark(#62736f, #adbfba));
+  --panel: var(--dsw-specific-menu, light-dark(white, #1c2726));
+  --green: light-dark(#087c68, #55d4b2);
+  --blue: light-dark(#8393e2, #a0aaf1);
+  --line: color-mix(in srgb, var(--fg) 10%, transparent);
+  --soft: color-mix(in srgb, var(--fg) 4%, transparent);
+  --tint: color-mix(in srgb, var(--green) 9%, transparent);
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+  font-family: inherit;
+  text-align: left;
+  letter-spacing: normal;
+}
+/* Harness sizes this flex row to its content. Never contain the intrinsic
+   width of our own flex item: that would give the native labels zero space. */
+.wz-wrap {
+  flex: 0 0 auto;
+  max-width: 100%;
+  display: flex;
+  justify-content: center;
+}
+/* Scoped to rows containing this widget. Leave all native items untouched. */
+[data-composer-dock]:has(.wz-wrap) {
+  width: min(100%, var(--dsh-composer-card-max-width, 100%));
+  container: wz-composer / inline-size;
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+[data-composer-dock] .wz-wrap {
+  order: 1;
+}
+.wz-wrap button,
+.wz-card button {
+  border: 0;
+  outline-offset: -2px;
+  border-radius: 7px;
+  background: none;
+  min-width: 0;
+  color: inherit;
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  gap: 5px;
+  cursor: pointer;
+  transition: background 0.16s;
+}
+.wz-wrap button:hover,
+.wz-wrap button[aria-expanded='true'],
+.wz-card button:hover,
+.wz-card summary:hover {
+  background: var(--soft);
+}
+.wz-wrap button:focus-visible,
+.wz-card button:focus-visible,
+.wz-card summary:focus-visible {
+  outline: 2px solid var(--green);
+}
+.wz-wrap .wz-dock {
+  font-size: 12px;
+  line-height: 20px;
+  padding: 1px 5px;
+  white-space: nowrap;
+  color: var(--muted);
+  gap: 5px;
+  max-width: 100%;
+}
+.wz-dock b {
+  color: var(--fg);
+  font-weight: 600;
+}
+.wz-dock svg:first-child,
+.wz-head > svg {
+  color: var(--green);
+}
+.wz-dock[aria-expanded='true'] svg:last-child {
+  transform: rotate(180deg);
+}
+.wz-turn:before,
+.wz-total:before {
+  content: '·';
+  margin-right: 5px;
+  opacity: 0.6;
+}
+@container wz-composer (max-width: 670px) {
+  .wz-label {
+    display: none;
+  }
+}
+@container wz-composer (max-width: 600px) {
+  .wz-turn {
+    display: none;
+  }
+}
+@container wz-composer (max-width: 500px) {
+  .wz-total {
+    display: none;
+  }
+}
+@container wz-composer (max-width: 375px) {
+  .wz-wrap {
+    flex-basis: 100%;
+  }
+}
+.wz-card,
+.wz-card * {
+  box-sizing: border-box;
+}
+.wz-card {
+  position: fixed;
+  z-index: 1110;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  backdrop-filter: blur(28px);
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  box-shadow:
+    0 14px 55px #102f2b1a,
+    0 3px 12px #102f2b0d;
+  width: min(400px, calc(100vw - 16px));
+  font-size: 13px;
+  line-height: 1.55;
+  outline: 0;
+  overflow: hidden;
+  white-space: normal;
+  animation: wzIn 0.16s ease-out;
+}
+@keyframes wzIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wz-card {
+    animation: none;
+  }
+}
+.wz-card strong,
+.wz-card b {
+  font-weight: 600;
+}
+.wz-card small,
+.wz-note,
+.wz-card p {
+  font-size: 12px;
+  color: var(--muted);
+}
+.wz-card p {
+  margin: 10px 0;
+}
+.wz-card a {
+  color: var(--green);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.wz-card b {
+  white-space: nowrap;
+}
+.wz-head,
+.wz-line,
+.wz-nav,
+.wz-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wz-head {
+  padding: 13px 15px 11px 19px;
+  flex: none;
+}
+.wz-head strong {
+  font-size: 15px;
+}
+.wz-head small {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+.wz-head button:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+.wz-line {
+  justify-content: space-between;
+  min-width: 0;
+}
+.wz-body {
+  padding: 0 18px 16px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  min-height: 0;
+}
+.wz-hero {
+  padding: 12px 15px 14px;
+  border-radius: 14px;
+  background: linear-gradient(112deg, var(--tint), color-mix(in srgb, var(--green) 4%, transparent));
+  font-size: 12px;
+  color: var(--muted);
+}
+.wz-kind {
+  border-left: 1px solid var(--line);
+  padding-left: 8px;
+  margin-left: 8px;
+  font-size: 11px;
+}
+.wz-hero button {
+  padding: 2px;
+}
+.wz-big {
+  font-size: 32px;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.9px;
+  margin: 3px 0 7px;
+  color: var(--green);
+  overflow-wrap: anywhere;
+}
+.wz-hero b {
+  color: var(--fg);
+  font-size: 13px;
+}
+.wz-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 18px 0 14px;
+  gap: 6px;
+}
+.wz-metrics > div {
+  padding-left: 3px;
+}
+.wz-metrics > div + div {
+  padding-left: 13px;
+  border-left: 1px solid var(--line);
+}
+.wz-metrics b {
+  display: block;
+  font-size: 15px;
+  margin-top: 4px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.3px;
+}
+.wz-card .wz-usage {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  background: var(--soft);
+  font-size: 12px;
+  padding: 10px 12px;
+  color: var(--muted);
+  border-radius: 9px;
+}
+.wz-usage b {
+  color: var(--fg);
+}
+.wz-card .wz-usage:hover {
+  background: var(--line);
+}
+.wz-section {
+  padding: 18px 1px 10px;
+}
+.wz-stack,
+.wz-bar {
+  display: flex;
+  overflow: hidden;
+  gap: 3px;
+  width: 100%;
+  height: 7px;
+  border-radius: 6px;
+  margin: 13px 0 10px;
+}
+.wz-stack span {
+  border-radius: 2px;
+}
+.wz-model {
+  padding: 3px 0;
+}
+.wz-model span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.wz-model i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+.wz-model small {
+  margin-left: auto;
+}
+.wz-model b {
+  min-width: 79px;
+  text-align: right;
+}
+.wz-nav {
+  border-top: 1px solid var(--line);
+  padding-top: 11px;
+  margin: 2px 0 10px;
+}
+.wz-nav button {
+  flex: 1;
+  padding: 8px;
+  background: var(--soft);
+  gap: 7px;
+}
+.wz-nav button:hover {
+  color: var(--green);
+  background: var(--tint);
+}
+.wz-nav svg:first-child {
+  color: var(--green);
+}
+.wz-note {
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+.wz-card details {
+  border-bottom: 1px solid var(--line);
+  padding: 6px 0;
+}
+.wz-card summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 7px 5px;
+  border-radius: 7px;
+}
+.wz-card summary .wz-line + .wz-line,
+.wz-rank .wz-line + .wz-line {
+  margin-top: 4px;
+}
+.wz-card summary strong:before {
+  content: '›';
+  display: inline-block;
+  margin-right: 7px;
+  color: var(--green);
+}
+.wz-card details[open] summary strong:before {
+  transform: rotate(90deg);
+}
+.wz-detail {
+  padding: 10px 12px;
+  margin: 4px 0;
+  background: var(--soft);
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.wz-detail b {
+  color: var(--fg);
+}
+.wz-sub {
+  margin: 4px 0 12px;
+}
+.wz-line strong,
+.wz-rank small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.wz-tabs {
+  background: var(--soft);
+  padding: 3px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+.wz-tabs button {
+  flex: 1;
+  color: var(--muted);
+}
+.wz-tabs button[aria-pressed='true'] {
+  background: var(--panel);
+  box-shadow: 0 1px 5px #0001;
+  color: var(--green);
+  font-weight: 600;
+}
+.wz-card .wz-rank {
+  display: flex;
+  width: 100%;
+  padding: 10px 4px;
+  gap: 10px;
+  text-align: left;
+}
+.wz-rank > span {
+  flex: 1;
+  min-width: 0;
+}
+.wz-rank > small {
+  align-self: flex-start;
+  color: var(--green);
+  font-weight: 600;
+}
+.wz-bar {
+  height: 4px;
+  background: var(--soft);
+  margin: 8px 0 0;
+}
+.wz-bar i {
+  background: var(--green);
+  border-radius: 5px;
+}
+.wz-rank + .wz-note {
+  margin-top: 11px;
+}
+@media (max-width: 380px) {
+  .wz-body {
+    padding: 0 12px 12px;
+  }
+  .wz-metrics b {
+    font-size: 13px;
+  }
+  .wz-metrics > div + div {
+    padding-left: 5px;
+  }
+  .wz-card .wz-usage {
+    padding: 8px 6px;
+    gap: 2px;
+  }
+  .wz-hero {
+    padding: 10px;
+  }
+  .wz-kind {
+    display: block;
+    margin-left: 0;
+    padding: 0;
+    border: 0;
+  }
+  .wz-nav button {
+    gap: 3px;
+  }
+}

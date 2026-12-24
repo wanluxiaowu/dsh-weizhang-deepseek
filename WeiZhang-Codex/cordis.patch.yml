@@ -1,0 +1,3 @@
+- insert:
+    - id: weizhang-codex
+      name: '@local/weizhang-codex'
